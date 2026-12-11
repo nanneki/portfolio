@@ -249,6 +249,14 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
 /* HAMBURGER : caché sur ordinateur */
 .burger { display: none; }
 
+.card figure { margin: 15px 0; }
+.card figcaption {
+  font-size: 13px;
+  color: #777;
+  text-align: center;
+  margin-top: 4px;
+}
+
 /* SMARTPHONE ET TABLETTE */
 @media (max-width: 800px) {
   header {
