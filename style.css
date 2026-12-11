@@ -197,6 +197,55 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
   border-radius: 8px;
 }
 
+/* SOUS-ONGLET ACTIF (rempli par menu.js) */
+.subnav a.active {
+  background-color: #005f99;
+  color: white;
+}
+
+/* Pages à sous-onglets : contenu calé en haut
+   (évite que la page "saute" quand on change de carte) */
+.page-right:has(.subnav) {
+  justify-content: flex-start;
+}
+
+/* SOUS-MENUS DÉROULANTS (menu principal) */
+.nav-links li a { display: inline-block; }
+
+.has-sub { position: relative; }
+
+.sub-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  min-width: 220px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+}
+
+.has-sub:hover .sub-links,
+.has-sub:focus-within .sub-links {
+  display: block;
+}
+
+.nav-links .sub-links li a {
+  display: block;
+  background: none;
+  color: #005f99;
+  padding: 6px 10px;
+  font-weight: 400;
+}
+.nav-links .sub-links li a:hover {
+  background-color: #e8f3ff;
+  color: #005f99;
+}
+
 /* HAMBURGER : caché sur ordinateur */
 .burger { display: none; }
 
@@ -226,10 +275,25 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
   .nav-links { flex-direction: column; gap: 6px; padding: 10px 0; }
   .nav-links li a { display: block; text-align: center; white-space: normal; }
 
+  /* Sous-menus : toujours visibles dans le menu ouvert */
+  .sub-links {
+    display: block;
+    position: static;
+    box-shadow: none;
+    background: none;
+    padding: 2px 0 6px;
+    min-width: 0;
+  }
+  .nav-links .sub-links li a {
+    font-size: 14px;
+    text-align: center;
+  }
+
   .page-container { flex-direction: column; min-height: auto; }
   .page-left { padding: 20px 10px; }
   .page-photo { width: 85%; max-height: 220px; object-fit: cover; }
   .page-right { padding: 25px 18px; justify-content: flex-start; }
   .card { padding: 16px 18px; }
+  .subnav a { font-size: 13px; padding: 4px 10px; }
   .page-video { max-width: 100%; }
 }
