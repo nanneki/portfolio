@@ -86,15 +86,31 @@
       <p><strong>Result:</strong> [...]</p>
     </section>
 
-    <section id="mppt" class="card">
-      <h2>Photovoltaic MPPT optimisation</h2>
-      <p class="meta">2024-2025 – PPE, 2nd year of preparatory class (Lycée Chaptal, Paris) – MATLAB, Arduino</p>
-      <p>
-        Comparison of two MPPT algorithms, Perturb &amp; Observe and
-        Incremental Conductance: MATLAB modelling, then Arduino implementation.
-      </p>
-      <p><strong>Result:</strong> [...]</p>
-    </section>
+<section id="mppt" class="card">
+  <h2>Solar energy optimisation with MPPT</h2>
+  <p class="meta">2024-2025 – TIPE, preparatory class (Lycée Chaptal, Paris) – Python, MATLAB/Simulink</p>
+  <p>
+    <strong>Context:</strong> a solar panel delivers maximum power at only one operating point,
+    which moves with irradiance. A Maximum Power Point Tracker (MPPT) keeps the panel at that point.
+  </p>
+  <p>
+    <strong>What I did:</strong> I measured the panel's I-V curves with a variable load and fitted
+    a non-linear model in Python (R² ≈ 0.998). I then built Simulink models of the panel,
+    a PWM-driven boost converter and a load, and implemented and compared two algorithms:
+    Perturb &amp; Observe and Incremental Conductance.
+  </p>
+  <p>
+    <strong>Results:</strong> under constant irradiance, both algorithms reached over 97% of the
+    available power at 800 W/m², with up to +31% output power compared with no MPPT at 1000 W/m².
+    Under a simulated passing cloud, P&amp;O stayed stable while Incremental Conductance oscillated,
+    showing the importance of tuning and filtering.
+  </p>
+  <p>
+    The project also included an Arduino prototype, which highlighted the gap between simulation
+    and real hardware losses.
+  </p>
+</section>
+    
   </div>
 </main>
 
