@@ -8,50 +8,110 @@
 </head>
 <body>
 
-  <header>
-    <div class="profile">
-      <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
-      <span class="name">Kennan Imazatene</span>
-    </div>
-    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-    <nav id="navbar">
-      <ul class="nav-links">
-        <li><a href="index.html">Welcome</a></li>
-        <li><a href="engineering.html">Engineering Course</a></li>
-        <li><a href="mobility.html" class="active">International Mobility</a></li>
-        <li><a href="sustainability.html">Sustainability & Civic Engagement</a></li>
-        <li><a href="sport.html">Sport & Other Activities</a></li>
-        <li><a href="career.html">Career Development</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+  <div class="profile">
+    <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
+    <span class="name">Kennan Imazatene</span>
+  </div>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <nav id="navbar">
+    <ul class="nav-links">
+      <li><a href="index.html">Welcome</a></li>
+
+      <li class="has-sub">
+        <a href="engineering.html">Engineering Course</a>
+        <ul class="sub-links">
+          <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
+          <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="mobility.html" class="active">International Mobility</a>
+        <ul class="sub-links">
+          <li><a href="mobility.html#projects">Mobility projects (S9)</a></li>
+          <li><a href="mobility.html#lv2">LV2 – German</a></li>
+          <li><a href="mobility.html#pce">PCE</a></li>
+        </ul>
+      </li>
+
+      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li><a href="sport.html">Sport &amp; Other Activities</a></li>
+
+      <li class="has-sub">
+        <a href="career.html">Career Development</a>
+        <ul class="sub-links">
+          <li><a href="career.html#internships">Internships</a></li>
+          <li><a href="career.html#role-models">Role models</a></li>
+          <li><a href="career.html#pep">PEP</a></li>
+          <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
 
 <main class="page-container">
   <div class="page-left">
-        <img src="tubingen.jpg" alt="Half-timbered houses and fountain on a sunny square in Tübingen, Germany" class="page-photo">
-    </div>
-     <div class="page-right">
-      <h1>International Mobility</h1>
+    <img src="tubingen.jpg" alt="Half-timbered houses and fountain on a sunny square in Tübingen, Germany" class="page-photo">
+  </div>
+
+  <div class="page-right">
+    <h1>International Mobility</h1>
+    <p>
+      I have always been deeply interested in discovering new cultures, and I aim for an
+      international career as a radio frequency engineer, with Germany as my first choice.
+    </p>
+
+    <nav class="subnav">
+      <a href="#projects">Mobility projects (S9)</a>
+      <a href="#lv2">LV2 – German</a>
+      <a href="#pce">PCE</a>
+    </nav>
+
+    <section id="projects" class="card">
+      <h2>Mobility projects for S9</h2>
+      <p class="meta">Academic year 2027-2028 – selection committee: March 2027</p>
+
+      <h3>1. RWTH Aachen University (Germany)</h3>
+      <p>[Why this university / courses in RF / link with role model 1]</p>
+
+      <h3>2. Politecnico di Torino (Italy)</h3>
+      <p>[Why / courses / link with role model 2]</p>
+
+      <h3>3. National Taiwan University (Taiwan)</h3>
+      <p>[Why / courses / link with role model 3]</p>
+
       <p>
-        I have always been deeply interested in discovering new cultures. Thanks to the Internet, 
-        I have been able to connect with people from all around the world. 
-        However, the culture that truly captivated me is the German one.
+        Beyond S9, I would like to carry out my final-year internship (S10) in Germany.
+      </p>
+    </section>
+
+    <section id="lv2" class="card">
+      <h2>German (LV2)</h2>
+      <p class="meta">Current level: A2/B1 – [certification, if any]</p>
+      <p>
+        Thanks to the Internet, I have been able to connect with people from all around the world,
+        but the culture that truly captivated me is the German one.
       </p>
       <p>
-        I have made several trips to Germany and maintained a long-term exchange 
-        with a correspondent from Tübingen. These experiences helped me 
-        improve my language skills and develop a genuine appreciation for German values and lifestyle.
+        I have made several trips to Germany and maintained a long-term exchange with a
+        correspondent from Tübingen. These experiences helped me improve my language skills
+        and develop a genuine appreciation for German values and lifestyle.
       </p>
-      <p>
-        Therefore, I am considering completing my international mobility in Germany to 
-        strengthen both my technical and intercultural skills.
-      </p>
-    </div>
+      <p>[How I keep improving: courses, tandem, goal level before S9...]</p>
+    </section>
+
+    <section id="pce" class="card">
+      <h2>PCE</h2>
+      <p>[...]</p>
+    </section>
+  </div>
 </main>
-  
-  <footer>
-    <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
-  </footer>
+
+<footer>
+  <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
+</footer>
 
 <script src="menu.js"></script>
 </body>
