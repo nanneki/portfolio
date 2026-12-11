@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sustainability & Civic Engagement – Kennan Imazatene</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sustainability &amp; Civic Engagement – Kennan Imazatene</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -13,38 +13,67 @@
     <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
     <span class="name">Kennan Imazatene</span>
   </div>
-<button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button> 
- <nav id="navbar">
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
-      <li><a href="engineering.html">Engineering Course</a></li>
-      <li><a href="mobility.html">International Mobility</a></li>
-      <li><a href="sustainability.html" class="active">Sustainability & Civic Engagement</a></li>
-      <li><a href="sport.html">Sport & Other Activities</a></li>
-      <li><a href="career.html">Career Development</a></li>
+
+      <li class="has-sub">
+        <a href="engineering.html">Engineering Course</a>
+        <ul class="sub-links">
+          <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
+          <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="mobility.html">International Mobility</a>
+        <ul class="sub-links">
+          <li><a href="mobility.html#projects">Mobility projects (S9)</a></li>
+          <li><a href="mobility.html#lv2">LV2 – German</a></li>
+          <li><a href="mobility.html#pce">PCE</a></li>
+        </ul>
+      </li>
+
+      <li><a href="sustainability.html" class="active">Sustainability &amp; Civic Engagement</a></li>
+      <li><a href="sport.html">Sport &amp; Other Activities</a></li>
+
+      <li class="has-sub">
+        <a href="career.html">Career Development</a>
+        <ul class="sub-links">
+          <li><a href="career.html#internships">Internships</a></li>
+          <li><a href="career.html#role-models">Role models</a></li>
+          <li><a href="career.html#pep">PEP</a></li>
+          <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>
-    
+
 <main class="page-container">
   <div class="page-left">
-        <img src="environment.jpg" lt="Street art mural of an older man framed by green shapes" class="page-photo">
-    </div>
-     <div class="page-right">
-      <h1>Sustainability & Civic Engagement</h1>
-      <p>
-      Taking climate change into account in our lives is essential, particularly in the electronics sector where progress is possible. 
-      </p>
-      <p>
-  Following awareness meetings organized by Écolos Anonymes and the creation of a poster that was displayed at my engineering school, I became much more interested in this field.
-      </p>
-    
-    </div>
+    <img src="environment.jpg" alt="Street art mural of an older man framed by green shapes" class="page-photo">
+  </div>
+
+  <div class="page-right">
+    <h1>Sustainability &amp; Civic Engagement</h1>
+    <p>
+      Taking climate change into account in our lives is essential, particularly in the
+      electronics sector where progress is possible.
+    </p>
+    <p>
+      Following awareness meetings organized by Écolos Anonymes [date] and the creation of a poster
+      that was displayed at my engineering school [date], I became much more interested in this field.
+    </p>
+    <p>[New engagements since S5, if any: association, volunteering, actions... with dates]</p>
+  </div>
 </main>
 
 <footer>
- <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
+  <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
 </footer>
 
+<script src="menu.js"></script>
 </body>
 </html>
