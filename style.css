@@ -260,6 +260,17 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
   margin-top: 4px;
 }
 
+.references {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #666;
+}
+.references h2 {
+  font-size: 16px;
+  margin-top: 0;
+}
+.references a { word-break: break-all; }
+
 /* SMARTPHONE ET TABLETTE */
 @media (max-width: 800px) {
   header {
