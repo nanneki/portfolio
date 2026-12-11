@@ -78,33 +78,32 @@ header {
 
 
 /* PAGE */
-/* PAGE */
 .page-container {
   display: flex;
-  flex-direction: column;
+  min-height: calc(100vh - 80px);
 }
 
 .page-left {
+  flex: 1;
   background-color: #d6ebff;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 30px 20px;
 }
 
 .page-photo {
-  max-width: 100%;
-  max-height: 320px;
-  object-fit: cover;
+  width: 70%;
   border-radius: 16px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .page-right {
-  width: 100%;
-  max-width: 950px;
-  margin: 0 auto;
-  padding: 40px 30px;
-  box-sizing: border-box;
+  flex: 2;
+  background-color: #f4f7fb;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .page-right h1 {
