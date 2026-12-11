@@ -87,14 +87,17 @@ header {
   flex: 1;
   background-color: #d6ebff;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: 60px;
 }
 
 .page-photo {
   width: 70%;
   border-radius: 16px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  position: sticky; 
+  top: 130px; 
 }
 
 .page-right {
@@ -299,7 +302,7 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
 
   .page-container { flex-direction: column; min-height: auto; }
   .page-left { padding: 20px 10px; }
-  .page-photo { width: 85%; max-height: 220px; object-fit: cover; }
+  .page-photo { width: 85%; max-height: 220px; object-fit: cover; position: static; }
   .page-right { padding: 25px 18px; justify-content: flex-start; }
   .card { padding: 16px 18px; }
   .subnav a { font-size: 13px; padding: 4px 10px; }
