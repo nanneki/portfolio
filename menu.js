@@ -21,14 +21,23 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 const cards = document.querySelectorAll('.page-right section.card');
 const subLinks = document.querySelectorAll('.subnav a');
 
+const photo = document.querySelector('.page-photo');
+const defaultPhoto = photo ? { src: photo.getAttribute('src'), alt: photo.alt } : null;
+
 function showCard(id) {
-  if (!cards.length) return;              // page sans cartes (accueil…)
+  if (!cards.length || !subLinks.length) return;   // pas de sous-onglets = tout afficher
   let target = id ? document.getElementById(id) : null;
   if (!target || !target.matches('section.card')) target = cards[0];
 
   cards.forEach(c => c.hidden = (c !== target));
   subLinks.forEach(a =>
     a.classList.toggle('active', a.getAttribute('href') === '#' + target.id));
+
+  // Photo de gauche propre à la carte (sinon photo par défaut de la page)
+  if (photo) {
+    photo.src = target.dataset.photo || defaultPhoto.src;
+    photo.alt = target.dataset.alt || defaultPhoto.alt;
+  }
 }
 
 // Au chargement (ex. arrivée depuis le menu sur career.html#pep)
