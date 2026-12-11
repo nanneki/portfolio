@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sport & Other Activities – Kennan Imazatene</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport &amp; Other Activities – Kennan Imazatene</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -14,45 +14,92 @@
     <span class="name">Kennan Imazatene</span>
   </div>
   <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
- <nav id="navbar">
+  <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
-      <li><a href="engineering.html">Engineering Course</a></li>
-      <li><a href="mobility.html">International Mobility</a></li>
-      <li><a href="sustainability.html">Sustainability & Civic Engagement</a></li>
-      <li><a href="sport.html" class="active">Sport & Other Activities</a></li>
-      <li><a href="career.html">Career Development</a></li>
+
+      <li class="has-sub">
+        <a href="engineering.html">Engineering Course</a>
+        <ul class="sub-links">
+          <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
+          <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="mobility.html">International Mobility</a>
+        <ul class="sub-links">
+          <li><a href="mobility.html#projects">Mobility projects (S9)</a></li>
+          <li><a href="mobility.html#lv2">LV2 – German</a></li>
+          <li><a href="mobility.html#pce">PCE</a></li>
+        </ul>
+      </li>
+
+      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li><a href="sport.html" class="active">Sport &amp; Other Activities</a></li>
+
+      <li class="has-sub">
+        <a href="career.html">Career Development</a>
+        <ul class="sub-links">
+          <li><a href="career.html#internships">Internships</a></li>
+          <li><a href="career.html#role-models">Role models</a></li>
+          <li><a href="career.html#pep">PEP</a></li>
+          <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>
-  
+
 <main class="page-container">
   <div class="page-left">
-        <img src="karate.jpg" alt="Silhouette executing a martial arts kick on a cliff over an orange background" class="page-photo">
-    </div>
-     <div class="page-right">
-      <h1>Sport & Other Activities</h1>
+    <img src="karate.jpg" alt="Silhouette executing a martial arts kick on a cliff over an orange background" class="page-photo">
+  </div>
+
+  <div class="page-right">
+    <h1>Sport &amp; Other Activities</h1>
+
+    <nav class="subnav">
+      <a href="#formula-student">N7 Racing Team</a>
+      <a href="#sports">Sports</a>
+      <a href="#other">Other activities</a>
+    </nav>
+
+    <section id="formula-student" class="card">
+      <h2>N7 Racing Team – Formula Student</h2>
+      <p class="meta">Since September 2025 – Electronics &amp; embedded systems member</p>
+      <p><strong>My role:</strong> [...]</p>
+      <p><strong>What I worked on:</strong> [...]</p>
+      <p><strong>Result / what I learned:</strong> [...]</p>
+    </section>
+
+    <section id="sports" class="card">
+      <h2>Sports</h2>
       <p>
-<p>
-  Sports have always been important to me. 
-  They help me stay healthy, focused, and motivated. 
-  I think they also teach values that are useful for studying engineering.
-</p>
-<p>
-  I practice karate, football, and swimming. 
-  These sports taught me teamwork, precision, and concentration.
-</p>
-<p>
-  I am also passionate about electronics and aeronautics. 
-  I got my Aeronautical Initiation Certificate (BIA) in 2021. 
-  I like helping other students by giving maths and physics lessons.
-</p>
-      
-    </div>
+        Sports have always been important to me. They help me stay healthy, focused,
+        and motivated, and I think they also teach values that are useful for studying engineering.
+      </p>
+      <p>
+        I practice karate, football, and swimming. These sports taught me teamwork,
+        precision, and concentration.
+      </p>
+    </section>
+
+    <section id="other" class="card">
+      <h2>Other activities</h2>
+      <p>
+        I am also passionate about electronics and aeronautics: I obtained my
+        Aeronautical Initiation Certificate (BIA) in 2021.
+      </p>
+      <p>
+        I like helping other students by giving maths and physics lessons.
+      </p>
+    </section>
+  </div>
 </main>
 
 <footer>
- <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
+  <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
 </footer>
 
 <script src="menu.js"></script>
