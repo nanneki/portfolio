@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Career Development – Kennan Imazatene</title>
   <link rel="stylesheet" href="style.css">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
@@ -17,11 +17,36 @@
   <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
-      <li><a href="engineering.html">Engineering Course</a></li>
-      <li><a href="mobility.html">International Mobility</a></li>
-      <li><a href="sustainability.html">Sustainability & Civic Engagement</a></li>
-      <li><a href="sport.html">Sport & Other Activities</a></li>
-      <li><a href="career.html" class="active">Career Development</a></li>
+
+      <li class="has-sub">
+        <a href="engineering.html">Engineering Course</a>
+        <ul class="sub-links">
+          <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
+          <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="mobility.html">International Mobility</a>
+        <ul class="sub-links">
+          <li><a href="mobility.html#projects">Mobility projects (S9)</a></li>
+          <li><a href="mobility.html#lv2">LV2 – German</a></li>
+          <li><a href="mobility.html#pce">PCE</a></li>
+        </ul>
+      </li>
+
+      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li><a href="sport.html">Sport &amp; Other Activities</a></li>
+
+      <li class="has-sub">
+        <a href="career.html" class="active">Career Development</a>
+        <ul class="sub-links">
+          <li><a href="career.html#internships">Internships</a></li>
+          <li><a href="career.html#role-models">Role models</a></li>
+          <li><a href="career.html#pep">PEP</a></li>
+          <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 </header>
@@ -30,29 +55,60 @@
   <div class="page-left">
     <img src="career.jpg" alt="Human profile with glowing blue circuitry representing future skills" class="page-photo">
   </div>
- <div class="page-right">
-    <h1>Career development</h1>
+
+  <div class="page-right">
+    <h1>Career Development</h1>
     <p>
-      At the ENSEEIHT, I am developing high-level skills in electronics and electrical engineering
-      within one of the most prestigious specialized schools in France.  
+      [Short career goal: e.g. second-year engineering student in Electronics at ENSEEIHT,
+      aiming at a career in radio frequency engineering.]
     </p>
-    <p>
-      I am, for example, learning to master the C programming language and MATLAB Simulink, 
-      while also improving my soft skills such as English and German.
-    </p>
-   <a href="CV_FR.pdf" download>
-  Download my CV (French version)
-   </a>
-   <a href="CV_EN.pdf" download>
-  Download my CV (English version)
-   </a>
-    </div>
+
+    <nav class="subnav">
+      <a href="#internships">Internships</a>
+      <a href="#role-models">Role models</a>
+      <a href="#pep">PEP</a>
+      <a href="#cv">CV</a>
+    </nav>
+
+    <section id="internships" class="card">
+      <h2>Industrial internship – ArcelorMittal Bissen</h2>
+      <p class="meta">Summer 2026 – Bissen, Luxembourg</p>
+      <p><strong>Missions:</strong> [...]</p>
+      <p><strong>Results:</strong> [...]</p>
+      <p><strong>What I learned:</strong> [...]</p>
+    </section>
+
+    <section id="role-models" class="card">
+      <h2>Role models</h2>
+      <h3>[Name 1] – [Position, company]</h3>
+      <p>[Career path, what I take from it, link with my mobility project]</p>
+      <h3>[Name 2] – [Position, company]</h3>
+      <p>[...]</p>
+      <h3>[Name 3] – [Position, company]</h3>
+      <p>[...]</p>
+    </section>
+
+    <section id="pep" class="card">
+      <h2>PEP</h2>
+      <p>[...]</p>
+    </section>
+
+    <section id="cv" class="card">
+      <h2>My CV</h2>
+      <p>
+        At ENSEEIHT, I am developing skills in electronics and electrical engineering:
+        C programming, MATLAB Simulink, and languages (English, German).
+      </p>
+      <a href="CV_FR.pdf" download>Download my CV (French version)</a>
+      <a href="CV_EN.pdf" download>Download my CV (English version)</a>
+    </section>
+  </div>
 </main>
 
 <footer>
   <p>© 2025-2026 Kennan Imazatene – ENSEEIHT</p>
 </footer>
-  
+
 <script src="menu.js"></script>
 </body>
 </html>
