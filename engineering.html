@@ -21,6 +21,7 @@
 <li class="has-sub">
   <a href="engineering.html" class="active">Engineering Course</a>
   <ul class="sub-links">
+    <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
     <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
     <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
@@ -75,12 +76,45 @@
     </p> 
 
 <nav class="subnav">
+  <a href="#fm-link">IR FM transmitter/receiver</a>
   <a href="#fpga">FPGA acquisition chain</a>
   <a href="#oop-simulator">Circuit simulator (C++)</a>
   <a href="#heart-monitor">Heart monitor (S6)</a>
   <a href="#mppt">PV MPPT optimisation</a>
 </nav>
 
+    <section id="fm-link" class="card">
+  <h2>Infrared FM transmitter and receiver</h2>
+  <p class="meta">S7 (Fall 2026) – ENSEEIHT, analog electronics project – discrete transistors, PLL, PSpice</p>
+  <p>
+    <strong>Context:</strong> transmit music wirelessly over an infrared optical link up to 5 m,
+    by frequency-modulating a 200 kHz carrier. FM makes the link insensitive to the received
+    amplitude, which varies by a factor of 400 between 30 cm and 6 m.
+  </p>
+  <p>
+    <strong>Transmitter (3.3 V):</strong> pre-emphasis audio filter (two op-amps, 50 Hz – 6 kHz),
+    astable VCO with two 2N2222 transistors tunable from 125 to 275 kHz (K₀ ≈ 20 kHz/V measured),
+    and a MOSFET driver delivering 51 mA peak to the infrared LED.
+  </p>
+  <p>
+    <strong>Receiver (5 V):</strong> 86 dB amplification chain, a 60 dB selective stage
+    (cascode with an LC tank tuned to 200 kHz, 15 kHz bandwidth) then a 26 dB differential pair
+    acting as a limiter; FM demodulation with a 74HC4046 PLL; de-emphasis and Sallen-Key audio filter;
+    LM4889 bridge amplifier driving an 8 Ω speaker.
+  </p>
+  <p>
+    <strong>Result:</strong> a complete working link with an overall gain of 1 (1 Vpp in, 1 Vpp out)
+    and a measured audio bandwidth of 60 Hz – 7.5 kHz; the received signal is still about
+    0.4 mVpp at 5 m, recovered thanks to the high gain and limiting stages.
+  </p>
+  <figure>
+    <img src="fm-synoptic.jpg"
+         alt="Block diagram of the infrared FM link: audio filter, VCO, LED driver, then photodiode, selective amplifier, limiter, PLL, audio filter and power amplifier">
+    <figcaption>Block diagram of the link, with the signal level at each stage.</figcaption>
+  </figure>
+</section>
+
+    
 <section id="fpga" class="card"
       data-photo="fpga.jpg"
       data-alt="Nexys A7 FPGA board connected to the acquisition front-end">
