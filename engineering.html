@@ -21,9 +21,10 @@
       <li class="has-sub">
         <a href="engineering.html" class="active">Engineering Course</a>
         <ul class="sub-links">
-          <li><a href="engineering.html#fpga">FPGA acquisition chain</a></li>
-          <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
-          <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
+          <a href="#fpga">FPGA acquisition chain</a>
+          <a href="#oop-simulator">Circuit simulator (C++)</a>
+          <a href="#heart-monitor">Heart monitor (S6)</a>
+          <a href="#mppt">PV MPPT optimisation</a>
         </ul>
       </li>
 
@@ -88,6 +89,28 @@
       <p><strong>Result:</strong> [...]</p>
     </section>
 
+    <section id="oop-simulator" class="card">
+  <h2>Object-oriented circuit simulator</h2>
+  <p class="meta">S7 (Fall 2026) – ENSEEIHT, design project – C++, MATLAB</p>
+  <p>
+    <strong>Context:</strong> develop, in object-oriented programming, a simulator computing the
+    response of electronic circuits to different voltage sources, by numerically solving their
+    differential equations.
+  </p>
+  <p>
+    <strong>What I did:</strong> designed the class diagram, then implemented a <em>Source</em>
+    class hierarchy (rectangular, square, step, triangular and sinusoidal sources, using dynamic
+    polymorphism) and a <em>Circuit</em> hierarchy containing its source: first-order circuits
+    (RC filter, diode circuit) and second-order RLC circuits. I implemented three numerical solvers,
+    Euler, Heun and 4th-order Runge-Kutta, selectable from an interactive menu, and plotted the
+    results with MATLAB.
+  </p>
+  <p>
+    <strong>Result:</strong> [e.g. all circuits validated against the reference curves with every
+    source; comparison of accuracy between Euler, Heun and RK4...]
+  </p>
+</section>
+    
   <section id="heart-monitor" class="card"
          data-photo="pulse-oximeter.jpg"
          data-alt="Finger-mounted pulse oximeter displaying oxygen saturation and pulse rate">
