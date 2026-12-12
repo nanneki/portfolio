@@ -89,25 +89,38 @@
       <p><strong>Result:</strong> [...]</p>
     </section>
 
-    <section id="oop-simulator" class="card">
+<section id="oop-simulator" class="card"
+         data-photo="oop-rlc-portrait.jpg"
+         data-alt="Simulated responses of an RLC circuit to a square wave and a step, plotted with MATLAB">
   <h2>Object-oriented circuit simulator</h2>
   <p class="meta">S7 (Fall 2026) – ENSEEIHT, design project – C++, MATLAB</p>
   <p>
-    <strong>Context:</strong> develop, in object-oriented programming, a simulator computing the
-    response of electronic circuits to different voltage sources, by numerically solving their
-    differential equations.
+    <strong>Context:</strong> simulate in C++ the response of first- and second-order electronic
+    circuits to five types of voltage sources, by numerically solving their differential equations.
   </p>
   <p>
-    <strong>What I did:</strong> designed the class diagram, then implemented a <em>Source</em>
-    class hierarchy (rectangular, square, step, triangular and sinusoidal sources, using dynamic
-    polymorphism) and a <em>Circuit</em> hierarchy containing its source: first-order circuits
-    (RC filter, diode circuit) and second-order RLC circuits. I implemented three numerical solvers,
-    Euler, Heun and 4th-order Runge-Kutta, selectable from an interactive menu, and plotted the
-    results with MATLAB.
+    <strong>What I did:</strong> designed the class diagrams and implemented an abstract
+    <em>Source</em> class with five subclasses (dynamic polymorphism), and an abstract
+    <em>Circuit</em> class owning its source, with four circuits: RC filter, diode circuit and two
+    RLC circuits. Three numerical solvers (Euler, Heun, 4th-order Runge-Kutta) are written once in
+    the parent class and work for every circuit through a two-component state vector.
+    An interactive menu lets the user simulate any circuit/source/solver combination,
+    or run all 20 combinations automatically, with results plotted in MATLAB.
   </p>
   <p>
-    <strong>Result:</strong> [Waiting results...]
+    <strong>Key challenge:</strong> one RLC circuit depends on the derivative of the input, which is
+    infinite on the edges of square sources and made the simulation diverge. A change of variable
+    removed this derivative from the equations and made the simulation converge for every source.
   </p>
+  <p>
+    <strong>Result:</strong> the 4 circuits respond correctly to the 5 sources, in line with the
+    expected theoretical behaviour.
+  </p>
+  <figure>
+    <img src="oop-circuit-c-results.jpg"
+         alt="Responses of an RLC circuit to five voltage sources: rectangular, square, step, triangular and sine">
+    <figcaption>Response of the series RLC circuit to the five sources (Euler method, h = 0.1 ns).</figcaption>
+  </figure>
 </section>
     
   <section id="heart-monitor" class="card"
