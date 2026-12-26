@@ -13,7 +13,7 @@
     <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
     <span class="name">Kennan Imazatene</span>
   </div>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button class="burger" aria-label="Open the menu" aria-expanded="false">☰</button>
   <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
@@ -22,6 +22,7 @@
   <a href="engineering.html" class="active">Engineering Course</a>
   <ul class="sub-links">
     <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
+    <li><a href="engineering.html#rf">RF coursework</a></li>
     <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
     <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
@@ -37,14 +38,23 @@
         </ul>
       </li>
 
-      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li class="has-sub">
+        <a href="sustainability.html">Sustainability &amp; Civic Engagement</a>
+        <ul class="sub-links">
+          <li><a href="sustainability.html#awareness">Raising awareness</a></li>
+          <li><a href="sustainability.html#solar">Measuring: solar energy</a></li>
+          <li><a href="sustainability.html#travel">Choosing: my travel</a></li>
+          <li><a href="sustainability.html#community">Helping others</a></li>
+          <li><a href="sustainability.html#future-job">As an RF engineer</a></li>
+        </ul>
+      </li>
       
             <li class="has-sub">
         <a href="sport.html">Sport &amp; Other Activities</a>
         <ul class="sub-links">
           <li><a href="sport.html#racing">Racing N7</a></li>
           <li><a href="sport.html#sport">Sports</a></li>
-          <li><a href="sport.html#other">Other</a></li>
+          <li><a href="sport.html#aeronautics">Aeronautics</a></li>
         </ul>
       </li>
       
@@ -53,8 +63,19 @@
         <ul class="sub-links">
           <li><a href="career.html#internships">Internships</a></li>
           <li><a href="career.html#role-models">Role models</a></li>
-          <li><a href="career.html#pep">PEP</a></li>
           <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="ppp.html">PPP Career Project</a>
+        <ul class="sub-links">
+          <li><a href="ppp.html#project">My project</a></li>
+          <li><a href="ppp.html#market">Job market</a></li>
+          <li><a href="ppp.html#roadmap">Roadmap</a></li>
+          <li><a href="ppp.html#skills">Skills &amp; gaps</a></li>
+          <li><a href="ppp.html#application">Application file</a></li>
+          <li><a href="ppp.html#missions">Mission summaries</a></li>
         </ul>
       </li>
     </ul>
@@ -79,11 +100,12 @@
       and electromagnetic modelling.
     </p>
     <p class="meta">
-    Key skills: analog and RF circuit design · FPGA / VHDL (Vivado, Nexys A7) · C++ · Python · MATLAB / Simulink
+    Key skills: analog and RF circuit design · Keysight ADS · PSpice · FPGA / VHDL (Vivado, Nexys A7) · C++ · Python · MATLAB / Simulink
     </p> 
 
 <nav class="subnav">
   <a href="#fm-link">IR FM transmitter/receiver</a>
+  <a href="#rf">RF coursework</a>
   <a href="#oop-simulator">Circuit simulator (C++)</a>
   <a href="#heart-monitor">Heart monitor (S6)</a>
   <a href="#mppt">PV MPPT optimisation</a>
@@ -93,7 +115,7 @@
          data-photo="fm-receiver-board.jpg"
          data-alt="Receiver amplifier-limiter board: LC tank, cascode stage, differential pair and limiting diodes">
   <h2>Infrared FM transmitter and receiver</h2>
-  <p class="meta">S7 (Fall 2026) – ENSEEIHT, analog electronics project – discrete transistors, PLL, PSpice</p>
+  <p class="meta">S7 (Fall 2026) – ENSEEIHT, analog electronics project, team of two – discrete transistors, PLL, PSpice, PCB</p>
   <p>
     <strong>Context:</strong> transmit music wirelessly over an infrared optical link up to 5 m,
     by frequency-modulating a 200 kHz carrier. FM makes the link insensitive to the received
@@ -115,6 +137,33 @@
     and a measured audio bandwidth of 60 Hz – 7.5 kHz; the received signal is still about
     0.4 mVpp at 5 m, recovered thanks to the high gain and limiting stages.
   </p>
+  <h3>Design against measurement</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Quantity</th><th>Target or theory</th><th>Measured</th></tr></thead>
+    <tbody>
+      <tr><td>Receiver chain gain</td><td>86 ± 3 dB</td><td>88.3 dB</td></tr>
+      <tr><td>Receiver chain bandwidth</td><td>15 kHz</td><td>9.8 kHz</td></tr>
+      <tr><td>PLL centre frequency</td><td>200 kHz</td><td>199.98 kHz</td></tr>
+      <tr><td>PLL lock range</td><td>106 – 294 kHz</td><td>126 – 312 kHz</td></tr>
+      <tr><td>VCO gain of the PLL</td><td>32 kHz/V (MATLAB)</td><td>35.4 kHz/V</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="pll-locked-scope.png"
+         alt="Oscilloscope capture of the locked PLL: 200 kHz input, phase comparator output at 400 kHz, control voltage and VCO output">
+    <figcaption>The PLL locked at 200 kHz. From top to bottom: input, phase comparator, control voltage, VCO.</figcaption>
+  </figure>
+  <p>
+    <strong>Key challenge:</strong> one amplifier stage first gave 5 dB of gain instead of 26 dB.
+    Checking the DC operating points showed a current about ten times too low, caused by a 39 kΩ resistor
+    fitted instead of 3.9 kΩ.
+  </p>
+  <p>
+    <strong>What I learned:</strong> always check the operating point before measuring the signal, and
+    explain every difference between calculation, simulation and measurement. The chain is narrower than
+    planned, for example, although the selective stage alone measures 15.2 kHz: the most likely cause is
+    its damping resistor, which I would check first.
+  </p>
   <figure>
     <img src="fm-synoptic.jpg"
          alt="Block diagram of the infrared FM link: audio filter, VCO, LED driver, then photodiode, selective amplifier, limiter, PLL, audio filter and power amplifier">
@@ -123,14 +172,25 @@
 </section>
 
     
-<section id="fpga" class="card"
-      data-photo="fpga.jpg"
-      data-alt="Nexys A7 FPGA board connected to the acquisition front-end">
-      <h2>FPGA acquisition chain</h2>
-      <p class="meta">[Semester] – ENSEEIHT – Nexys A7, Vivado, VHDL</p>
-      <p><strong>Context:</strong> [...]</p>
-      <p><strong>My role:</strong> [...]</p>
-      <p><strong>Result:</strong> [...]</p>
+<section id="rf" class="card" data-photo="smith-chart.jpg" data-alt="Smith chart, the tool used to match impedances in RF design">
+  <h2>Radio frequency coursework</h2>
+  <p class="meta">S5 to S7 – ENSEEIHT – transmission lines, matching, active circuits, Keysight ADS</p>
+  <p>
+    These courses are the foundation of my <a href="ppp.html">career project</a>. They take me from
+    low-frequency electronics, where a wire is just a connection, to high-frequency circuits,
+    where every line has to be designed.
+  </p>
+  <ul>
+    <li><strong>Transmission lines:</strong> propagation, reflection and location of a fault along a line.</li>
+    <li><strong>Impedance matching:</strong> transferring the maximum power between two circuits,
+      with calculation and Keysight ADS simulation.</li>
+    <li><strong>Active RF circuits:</strong> design of an amplifier from its S-parameters at 1 GHz:
+      stability circles, constant-gain circles and matching networks on the Smith chart.</li>
+  </ul>
+  <p>
+    <strong>Next step:</strong> the Communicating Systems track (SysCom) in S8, then microwave, antenna
+    and radar courses during my <a href="mobility.html#projects">S9 abroad</a>.
+  </p>
 </section>
 
 <section id="oop-simulator" class="card"
@@ -184,9 +244,7 @@
     The circuits had to work despite component tolerances (E12 values, transistor β from 400 to 800),
     as they would in industrial production.
   </p>
-  <p><strong>My contribution:</strong> [...]</p>
-  <p><strong>Result:</strong> [...]</p>
- <p class="meta">Photo: S. Bellini, Wikimedia Commons, CC0 [1].</p>
+ <p class="meta">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG" target="_blank" rel="noopener">S. Bellini, Wikimedia Commons</a>, CC0.</p>
 </section>
   
 <section id="mppt" class="card"
@@ -206,8 +264,8 @@
   </p>
  <figure>
     <img src="mppt-simulink.jpg"
-         alt="Simulink model of a PV panel, boost converter and Perturb and Observe MPPT controller">
-    <figcaption>My Simulink model: PV panel, boost converter and P&amp;O controller.</figcaption>
+         alt="Power-voltage curves of the solar panel at 800 and 600 W/m², with the maximum power points at 23.67 W and 17.99 W">
+    <figcaption>P-V curves of the panel at 800 and 600 W/m². The red dots are the points the MPPT must reach.</figcaption>
   </figure>
   <p>
     <strong>Results:</strong> under constant irradiance, both algorithms reached over 97% of the
@@ -221,16 +279,7 @@
   </p>
 </section>
 
-<div class="references">
-  <h2>References</h2>
-  <ol>
-    <li>
-      S. Bellini, "Pulox Pulse Oximeter," 2014. [Online image]. Available:
-      <a href="https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Pulox_Pulse_Oximeter.JPG</a>.
-      CC0 1.0. [Accessed: 11 Dec. 2026].
-    </li>
-  </ol>
-</div>  
+  
 </div>
 </main>
 

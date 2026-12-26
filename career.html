@@ -13,7 +13,7 @@
     <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
     <span class="name">Kennan Imazatene</span>
   </div>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button class="burger" aria-label="Open the menu" aria-expanded="false">☰</button>
   <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
@@ -22,6 +22,7 @@
   <a href="engineering.html">Engineering Course</a>
   <ul class="sub-links">
     <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
+    <li><a href="engineering.html#rf">RF coursework</a></li>
     <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
     <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
@@ -37,14 +38,23 @@
         </ul>
       </li>
 
-      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li class="has-sub">
+        <a href="sustainability.html">Sustainability &amp; Civic Engagement</a>
+        <ul class="sub-links">
+          <li><a href="sustainability.html#awareness">Raising awareness</a></li>
+          <li><a href="sustainability.html#solar">Measuring: solar energy</a></li>
+          <li><a href="sustainability.html#travel">Choosing: my travel</a></li>
+          <li><a href="sustainability.html#community">Helping others</a></li>
+          <li><a href="sustainability.html#future-job">As an RF engineer</a></li>
+        </ul>
+      </li>
      
        <li class="has-sub">
         <a href="sport.html">Sport &amp; Other Activities</a>
         <ul class="sub-links">
           <li><a href="sport.html#racing">Racing N7</a></li>
           <li><a href="sport.html#sport">Sports</a></li>
-          <li><a href="sport.html#other">Other</a></li>
+          <li><a href="sport.html#aeronautics">Aeronautics</a></li>
         </ul>
       </li>
 
@@ -53,8 +63,19 @@
         <ul class="sub-links">
           <li><a href="career.html#internships">Internships</a></li>
           <li><a href="career.html#role-models">Role models</a></li>
-          <li><a href="career.html#pep">PEP</a></li>
           <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="ppp.html">PPP Career Project</a>
+        <ul class="sub-links">
+          <li><a href="ppp.html#project">My project</a></li>
+          <li><a href="ppp.html#market">Job market</a></li>
+          <li><a href="ppp.html#roadmap">Roadmap</a></li>
+          <li><a href="ppp.html#skills">Skills &amp; gaps</a></li>
+          <li><a href="ppp.html#application">Application file</a></li>
+          <li><a href="ppp.html#missions">Mission summaries</a></li>
         </ul>
       </li>
     </ul>
@@ -76,32 +97,28 @@
 <p>
   <strong>My roadmap:</strong> Communicating Systems track (SysCom) in S8 and S9 at ENSEEIHT,
   an S9 abroad in a university renowned for high-frequency research, then a final-year internship
-  in RF design, ideally in Germany. Along the way, my industrial internship at ArcelorMittal and my
-  role in the electronics team of the N7 Racing Team give me hands-on experience of engineering
-  in real projects.
+  in RF design, ideally in Germany. Along the way, my industrial internship at ArcelorMittal and the
+  suspension simulations I run for the N7 Racing Team give me hands-on experience of engineering
+  in real projects. The full project is on my <a href="ppp.html">PPP Career Project</a> page.
 </p>
 
     <nav class="subnav">
       <a href="#internships">Internships</a>
       <a href="#role-models">Role models</a>
-      <a href="#pep">PEP</a>
       <a href="#cv">CV</a>
     </nav>
 
-<section id="internships" class="card">
+<section id="internships" class="card" data-photo="bissen-machine.jpg" data-alt="Wire production machine at the ArcelorMittal plant in Bissen, Luxembourg">
   <h2>Industrial internship – ArcelorMittal Bissen</h2>
   <p class="meta">June – August 2026 (9 weeks) – Bissen, Luxembourg – first-year engineering internship</p>
   <p>
-   <p>
     <strong>Context:</strong> ArcelorMittal Bissen is a steel wire plant founded in 1910, producing
-    galvanised wire, welded mesh, fencing, nails and steel fibres for construction and agriculture [6].
-   </p>
+    galvanised wire, welded mesh, fencing, nails and steel fibres for construction and agriculture.
   </p>
   <p>
     <strong>Missions:</strong> improving and completing the plant's Computerised Maintenance
     Management System (CMMS): mainly structuring the equipment tree and entering equipment data and maintenance plans.
   </p>
-  <p><strong>Results:</strong> [To add]</p>
   <p>
     <strong>What I learned:</strong> discovering how an industrial plant works day to day, the
     organisation of a maintenance department, and the importance of reliable data for keeping
@@ -112,16 +129,39 @@
     <section id="role-models" class="card">
   <h2>Role models</h2>
   <p>
-    My interest in radio frequency started early, with a discovery internship at Radar de Bretagne (Brest)
-    in middle school. To build my career project, I analysed three profiles that match the RF jobs I am
-    aiming for, each linked to one of my S9 mobility choices.
+    My first contact with radar and radio systems was a discovery internship at Radar de Bretagne (near Brest)
+    in middle school. To build my career project, I studied published interviews and biographies.
+    The first two profiles show RF work in two different sectors. The next three are each linked to one
+    of my S9 mobility choices.
   </p>
 
-  <h3>1. Camille Zouaoui – Microwave test technician, Antenna department, Thales Alenia Space (Toulouse)</h3>
+  <h3>1. Space: Bertrand Marty – Head of the antenna service, CNES antenna test range (Toulouse)</h3>
+  <p>
+    <strong>The job:</strong> the team measures the radiation pattern of space antennas before launch, in an
+    anechoic chamber built as a Faraday cage. It works from tens of MHz to hundreds of GHz, and tested the
+    antennas of the MMX Martian rover.
+  </p>
+  <p>
+    <strong>What I take from it:</strong> a satellite cannot be repaired in orbit, so measurement is as
+    important as design. This supports my plan B, <a href="ppp.html#roadmap">RF test and measurement</a>.
+  </p>
+
+  <h3>2. Telecommunications: Michael Gebhardt – Senior Specialist in RF linearisation, Ericsson (Stockholm)</h3>
+  <p>
+    <strong>Career path:</strong> he studied electrical engineering in Stockholm, with microwave technology
+    and RF engineering, and joined Ericsson in 2007. He works on digital pre-distortion, which corrects the distortion of
+    power amplifiers so that they can run efficiently.
+  </p>
+  <p>
+    <strong>What I take from it:</strong> an RF engineer needs broad knowledge and one deep speciality. He is
+    now studying radar for 6G, so radar and telecommunications are getting closer: SysCom prepares me for both.
+  </p>
+
+  <h3>3. Camille Zouaoui – Microwave test technician, Antenna department, Thales Alenia Space (Toulouse)</h3>
   <p>
     <strong>Career path:</strong> recruited in 2017 on the antenna test facilities of Thales Alenia Space,
     where she measures the electromagnetic performance of space antennas in an anechoic chamber.
-    In 2024, she went back to studies at Toulouse INP-ENSEEIHT to become an engineer, supported by her company [1].
+    In 2024, she went back to studies at Toulouse INP-ENSEEIHT to become an engineer, supported by her company.
   </p>
   <p>
     <strong>What I take from it:</strong> antenna design only makes sense with rigorous measurement,
@@ -133,11 +173,11 @@
   that hosts Thales Alenia Space Italia – see <a href="mobility.html#projects">International Mobility</a>.
 </p>
 
-  <h3>2. Luc Darmon – ENSEEIHT graduate, executive in the RF semiconductor industry</h3>
+  <h3>4. Luc Darmon – ENSEEIHT graduate, executive in the RF semiconductor industry</h3>
   <p>
     <strong>Career path:</strong> after ENSEEIHT, he worked at Siemens, Freescale Semiconductor and
     DecaWave, then held director positions at Qorvo (2021–2026), where he worked on ultra-wideband (UWB)
-    radio technology developed in Toulouse. Since 2026, he has been President &amp; CEO of NovaTissa [2], [3].
+    radio technology developed in Toulouse. Since 2026, he has been President &amp; CEO of NovaTissa.
   </p>
   <p>
     <strong>What I take from it:</strong> a solid technical background in RF opens doors to a global
@@ -149,10 +189,10 @@
   at the heart of the world's semiconductor industry – see <a href="mobility.html#projects">International Mobility</a>.
 </p>
 
-  <h3>3. Daniel W. O'Hagan – Head of the Passive Radar and Anti-Jamming Techniques Department, Fraunhofer FHR (Germany)</h3>
+  <h3>5. Daniel W. O'Hagan – Head of the Passive Radar and Anti-Jamming Techniques Department, Fraunhofer FHR (Germany)</h3>
   <p>
     <strong>Career path:</strong> he leads a radar research department at Fraunhofer FHR, one of Europe's
-    leading institutes for radar and sensor systems [4], [5].
+    leading institutes for radar and sensor systems.
   </p>
   <p>
     <strong>What I take from it:</strong> radar combines everything I want to work on, from antennas
@@ -166,31 +206,15 @@
 </p>
 </section>
 
-    <section id="pep" class="card">
-      <h2>PEP</h2>
-      <p>[...]</p>
-    </section>
-
-    <section id="cv" class="card">
+    <section id="cv" class="card" data-photo="kennan3_.jpg" data-alt="Portrait of Kennan Imazatene">
       <h2>My CV</h2>
       <p>
-        At ENSEEIHT, I am developing skills in electronics and electrical engineering:
-        C programming, MATLAB Simulink, and languages (English, German).
+        One-page CVs for an RF design internship in summer 2027. The matching cover letters
+        and job ad are in my <a href="ppp.html#application">application file</a>.
       </p>
       <a href="CV_FR.pdf" download>Download my CV (French version)</a>
       <a href="CV_EN.pdf" download>Download my CV (English version)</a>
     </section>
-    <div class="references">
-  <h2>References</h2>
-  <ol>
-    <li>Université Toulouse III – Paul Sabatier, "Camille Zouaoui – Témoignage." [Online]. Available: <a href="https://www.univ-tlse3.fr/spatial/zouaoui-camille" target="_blank" rel="noopener">https://www.univ-tlse3.fr/spatial/zouaoui-camille</a>. [Accessed: 11 Dec. 2026].</li>
-    <li>Le Monde des Grandes Écoles, "Chez Qorvo, alliez l'esprit startup avec la puissance d'un grand groupe ! – L'interview de Luc Darmon." [Online]. Available: <a href="https://www.mondedesgrandesecoles.fr/chez-qorvo-alliez-lesprit-startup-avec-la-puissance-dun-grand-groupe-linterview-de-luc-darmon/" target="_blank" rel="noopener">https://www.mondedesgrandesecoles.fr/…-linterview-de-luc-darmon/</a>. [Accessed: 11 Dec. 2026].</li>
-    <li>Village, "Luc Darmon." [Online]. Available: <a href="https://village.ai/person/luc-darmon-Mjk3NzcwMDc5" target="_blank" rel="noopener">https://village.ai/person/luc-darmon-Mjk3NzcwMDc5</a>. [Accessed: 11 Dec. 2026].</li>
-    <li>IEEE Aerospace and Electronic Systems Society, "Daniel W. O'Hagan." [Online]. Available: <a href="https://ieee-aess.org/node/482" target="_blank" rel="noopener">https://ieee-aess.org/node/482</a>. [Accessed: 11 Dec. 2026].</li>
-    <li>Fraunhofer FHR, "Institute." [Online]. Available: <a href="https://www.fhr.fraunhofer.de/en/institute.html" target="_blank" rel="noopener">https://www.fhr.fraunhofer.de/en/institute.html</a>. [Accessed: 11 Dec. 2026].</li>
-    <li>FEDIL – The Voice of Luxembourg's Industry, "ArcelorMittal Bissen &amp; Bettembourg S.A." [Online]. Available: <a href="https://fedil.lu/en/?p=49923" target="_blank" rel="noopener">https://fedil.lu/en/?p=49923</a>. [Accessed: 14 Dec. 2026].</li>
-  </ol>
-</div>
   </div>
 </main>
 

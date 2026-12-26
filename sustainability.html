@@ -13,7 +13,7 @@
     <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
     <span class="name">Kennan Imazatene</span>
   </div>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button class="burger" aria-label="Open the menu" aria-expanded="false">☰</button>
   <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html">Welcome</a></li>
@@ -22,6 +22,7 @@
   <a href="engineering.html">Engineering Course</a>
   <ul class="sub-links">
     <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
+    <li><a href="engineering.html#rf">RF coursework</a></li>
     <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
     <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
@@ -37,14 +38,23 @@
         </ul>
       </li>
 
-      <li><a href="sustainability.html" class="active">Sustainability &amp; Civic Engagement</a></li>
+      <li class="has-sub">
+        <a href="sustainability.html" class="active">Sustainability &amp; Civic Engagement</a>
+        <ul class="sub-links">
+          <li><a href="sustainability.html#awareness">Raising awareness</a></li>
+          <li><a href="sustainability.html#solar">Measuring: solar energy</a></li>
+          <li><a href="sustainability.html#travel">Choosing: my travel</a></li>
+          <li><a href="sustainability.html#community">Helping others</a></li>
+          <li><a href="sustainability.html#future-job">As an RF engineer</a></li>
+        </ul>
+      </li>
      
          <li class="has-sub">
         <a href="sport.html">Sport &amp; Other Activities</a>
         <ul class="sub-links">
           <li><a href="sport.html#racing">Racing N7</a></li>
           <li><a href="sport.html#sport">Sports</a></li>
-          <li><a href="sport.html#other">Other</a></li>
+          <li><a href="sport.html#aeronautics">Aeronautics</a></li>
         </ul>
       </li>
 
@@ -53,8 +63,19 @@
         <ul class="sub-links">
           <li><a href="career.html#internships">Internships</a></li>
           <li><a href="career.html#role-models">Role models</a></li>
-          <li><a href="career.html#pep">PEP</a></li>
           <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="ppp.html">PPP Career Project</a>
+        <ul class="sub-links">
+          <li><a href="ppp.html#project">My project</a></li>
+          <li><a href="ppp.html#market">Job market</a></li>
+          <li><a href="ppp.html#roadmap">Roadmap</a></li>
+          <li><a href="ppp.html#skills">Skills &amp; gaps</a></li>
+          <li><a href="ppp.html#application">Application file</a></li>
+          <li><a href="ppp.html#missions">Mission summaries</a></li>
         </ul>
       </li>
     </ul>
@@ -69,14 +90,118 @@
   <div class="page-right">
     <h1>Sustainability &amp; Civic Engagement</h1>
     <p>
-      Taking climate change into account in our lives is essential, particularly in the
-      electronics sector where progress is possible.
+      I go through three stages: getting informed, measuring, then acting. This page shows where
+      I am in each of them, with facts and figures, and what I still have to do.
     </p>
-    <p>
-      Following awareness meetings organized by Écolos Anonymes [date] and the creation of a poster
-      that was displayed at my engineering school [date], I became much more interested in this field.
-    </p>
-    <p>[New engagements since S5, if any: association, volunteering, actions... with dates]</p>
+
+    <nav class="subnav">
+      <a href="#awareness">Raising awareness</a>
+      <a href="#solar">Measuring: solar energy</a>
+      <a href="#travel">Choosing: my travel</a>
+      <a href="#community">Helping others</a>
+      <a href="#future-job">As an RF engineer</a>
+    </nav>
+
+    <section id="awareness" class="card">
+      <h2>Raising awareness</h2>
+      <p class="meta">Écolos Anonymes – ENSEEIHT</p>
+      <h3>What I did</h3>
+      <ul>
+        <li>I attended meetings organised by Écolos Anonymes.</li>
+        <li>I created a poster, which was displayed at my engineering school.</li>
+      </ul>
+      <h3>What I learned</h3>
+      <p>
+        These meetings made me much more interested in the subject. Making a poster is also a good
+        exercise for an engineer: you have to choose one message and make it clear to people who are
+        only walking past.
+      </p>
+    </section>
+
+    <section id="solar" class="card" data-photo="mppt-bench.jpg" data-alt="Test bench with a solar panel under a floodlight, multimeters and a variable resistor box">
+      <h2>Measuring: solar energy</h2>
+      <p class="meta">2024-2025 – TIPE, preparatory class (Lycée Chaptal, Paris)</p>
+      <p>
+        <strong>The question:</strong> how can the same solar panel produce more energy? A panel only gives
+        its maximum power at one precise voltage, and this point moves with the sunlight.
+      </p>
+      <p>
+        <strong>What I did:</strong> I measured a panel on a test bench, modelled it, and compared two
+        algorithms that track this point.
+      </p>
+      <div class="stats">
+        <div><strong>+31%</strong>output power at 1000 W/m², compared with no control</div>
+        <div><strong>over 97%</strong>of the available power reached at 800 W/m²</div>
+      </div>
+      <p>
+        <strong>What I learned:</strong> better control can produce more energy without adding
+        panels or materials. Details: <a href="engineering.html#mppt">PV MPPT optimisation</a>.
+      </p>
+    </section>
+
+    <section id="travel" class="card" data-photo="travel-emissions.jpg" data-alt="Bar chart of return trip emissions from Toulouse: Aachen by train 6 kg, Turin by plane 359 kg, Aachen by plane 461 kg, Taipei by plane 3,552 kg">
+      <h2>Choosing: my travel</h2>
+      <p>
+        My degree requires a stay abroad, so travel is a real part of my carbon footprint. This table
+        compares the return trips from Toulouse to my three S9 destinations.
+      </p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Return trip</th><th>Emissions</th></tr></thead>
+        <tbody>
+          <tr><td>Aachen by train</td><td><strong>6 kg CO₂e</strong></td></tr>
+          <tr><td>Turin by plane</td><td>359 kg CO₂e</td></tr>
+          <tr><td>Aachen by plane</td><td>461 kg CO₂e</td></tr>
+          <tr><td>Taipei by plane</td><td>3,552 kg CO₂e</td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        <strong>What I conclude:</strong> this is one more reason to put Aachen first, and I would go there by train.
+        Method and limits of the estimate: <a href="mobility.html#carbon">carbon footprint of my mobility</a>.
+      </p>
+    </section>
+
+    <section id="community" class="card" data-photo="Welcome-picture.jpg" data-alt="Entrance of the ENSEEIHT engineering school in Toulouse">
+      <h2>Helping others</h2>
+      <h3>What I do</h3>
+      <p>
+        I give maths and physics lessons to other students. Explaining something shows me at once
+        whether I have really understood it.
+      </p>
+      <h3>My 40-hour commitment</h3>
+      <p>My degree requires 40 hours of civic engagement by S9. My plan has three parts:</p>
+      <ul>
+        <li><strong>Tutoring:</strong> continue helping students in maths and physics.</li>
+        <li><strong>International students:</strong> help them settle in at ENSEEIHT, before I am in the same situation abroad.</li>
+        <li><strong>Environment:</strong> take part in new awareness actions at school.</li>
+      </ul>
+    </section>
+
+    <section id="future-job" class="card" data-photo="fm-receiver-board.jpg" data-alt="Receiver board of the FM link I built at ENSEEIHT">
+      <h2>As an RF engineer</h2>
+      <p>
+        The world produced a record 62 million tonnes of electronic waste in 2022, and only 22.3% of it was
+        documented as properly collected and recycled. Many choices are made at the design stage, which is
+        exactly the job I am aiming for:
+      </p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Issue</th><th>What I want to do as an engineer</th></tr></thead>
+        <tbody>
+          <tr><td>Energy</td><td>Work on the efficiency of power amplifiers. An amplifier pushed towards high efficiency distorts the signal, so it has to be linearised: this is a full research field in mobile networks.</td></tr>
+          <tr><td>Lifetime</td><td>Design boards with test points, so that they can be measured and repaired.</td></tr>
+          <tr><td>Materials</td><td>Simulate first, to make fewer prototypes.</td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        <strong>Where I start from:</strong> on my <a href="engineering.html#fm-link">FM link</a>, checking the
+        operating points was enough to find a wrong resistor. A board that is easy to measure is easier
+        to repair.
+      </p>
+      <p>
+        <strong>Electric mobility:</strong> I also run the suspension simulations of the
+        <a href="sport.html#racing">N7 Racing Team</a>, which designs a 100% electric single-seater.
+      </p>
+    </section>
+
   </div>
 </main>
 

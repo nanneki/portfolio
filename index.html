@@ -13,7 +13,7 @@
     <img src="kennan3.jpg" alt="Profile photo" class="profile-pic">
     <span class="name">Kennan Imazatene</span>
   </div>
-  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <button class="burger" aria-label="Open the menu" aria-expanded="false">☰</button>
   <nav id="navbar">
     <ul class="nav-links">
       <li><a href="index.html" class="active">Welcome</a></li>
@@ -22,6 +22,7 @@
   <a href="engineering.html">Engineering Course</a>
   <ul class="sub-links">
     <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
+    <li><a href="engineering.html#rf">RF coursework</a></li>
     <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
     <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
@@ -37,14 +38,23 @@
         </ul>
       </li>
 
-      <li><a href="sustainability.html">Sustainability &amp; Civic Engagement</a></li>
+      <li class="has-sub">
+        <a href="sustainability.html">Sustainability &amp; Civic Engagement</a>
+        <ul class="sub-links">
+          <li><a href="sustainability.html#awareness">Raising awareness</a></li>
+          <li><a href="sustainability.html#solar">Measuring: solar energy</a></li>
+          <li><a href="sustainability.html#travel">Choosing: my travel</a></li>
+          <li><a href="sustainability.html#community">Helping others</a></li>
+          <li><a href="sustainability.html#future-job">As an RF engineer</a></li>
+        </ul>
+      </li>
     
            <li class="has-sub">
         <a href="sport.html">Sport &amp; Other Activities</a>
         <ul class="sub-links">
           <li><a href="sport.html#racing">Racing N7</a></li>
           <li><a href="sport.html#sport">Sports</a></li>
-          <li><a href="sport.html#other">Other</a></li>
+          <li><a href="sport.html#aeronautics">Aeronautics</a></li>
         </ul>
       </li>
 
@@ -53,8 +63,19 @@
         <ul class="sub-links">
           <li><a href="career.html#internships">Internships</a></li>
           <li><a href="career.html#role-models">Role models</a></li>
-          <li><a href="career.html#pep">PEP</a></li>
           <li><a href="career.html#cv">CV</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="ppp.html">PPP Career Project</a>
+        <ul class="sub-links">
+          <li><a href="ppp.html#project">My project</a></li>
+          <li><a href="ppp.html#market">Job market</a></li>
+          <li><a href="ppp.html#roadmap">Roadmap</a></li>
+          <li><a href="ppp.html#skills">Skills &amp; gaps</a></li>
+          <li><a href="ppp.html#application">Application file</a></li>
+          <li><a href="ppp.html#missions">Mission summaries</a></li>
         </ul>
       </li>
     </ul>
@@ -83,19 +104,27 @@
       radio frequency engineering.
     </p>
     <p>
-      I am passionate about electronics, embedded systems and artificial intelligence,
-      and I work on the electronics and embedded systems of the N7 Racing Team (Formula Student).
+      I am passionate about electronics, embedded systems and artificial intelligence.
+      I am also in charge of the MATLAB/Simulink simulations of the suspension team
+      in the N7 Racing Team (Formula Student).
     </p>
     <p>
       <a href="https://www.linkedin.com/in/kennan-imazatene-8aa176385/?locale=en_US" target="_blank" rel="noopener" class="btn">My LinkedIn Profile</a>
+      <a href="ppp.html" class="btn">My PPP Career Project</a>
     </p>
 
-    <section class="pitch">
-      <h2>Elevator Pitch</h2>
-      <video class="page-video" controls>
-        <source src="pitch3.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
+    <section id="slides">
+      <h2>My career project in 7 slides</h2>
+      <div class="slides" tabindex="0" aria-label="PPP slides, scroll sideways">
+        <a href="PPP_slides_EN.pdf#page=1" target="_blank" rel="noopener"><img src="slide1.png" width="1280" height="720" alt="Slide 1: My career project: RF design engineer"></a>
+        <a href="PPP_slides_EN.pdf#page=2" target="_blank" rel="noopener"><img src="slide2.png" width="1280" height="720" alt="Slide 2: Where my project comes from: timeline from 2019 to 2026"></a>
+        <a href="PPP_slides_EN.pdf#page=3" target="_blank" rel="noopener"><img src="slide3.png" width="1280" height="720" alt="Slide 3: My project: an infrared FM link, table of results"></a>
+        <a href="PPP_slides_EN.pdf#page=4" target="_blank" rel="noopener"><img src="slide4.png" width="1280" height="720" alt="Slide 4: The job market: 21,300 hires in France, 12,700 retirements and 7,500 graduates in Germany"></a>
+        <a href="PPP_slides_EN.pdf#page=5" target="_blank" rel="noopener"><img src="slide5.png" width="1280" height="720" alt="Slide 5: My profile compared with a Thales radar job ad"></a>
+        <a href="PPP_slides_EN.pdf#page=6" target="_blank" rel="noopener"><img src="slide6.png" width="1280" height="720" alt="Slide 6: My roadmap from 2027"></a>
+        <a href="PPP_slides_EN.pdf#page=7" target="_blank" rel="noopener"><img src="slide7.png" width="1280" height="720" alt="Slide 7: Plans A, B and C, and next steps"></a>
+      </div>
+      <p class="slides-help">Scroll sideways to see the 7 slides, or <a href="PPP_slides_EN.pdf" target="_blank" rel="noopener">open the PDF</a>.</p>
     </section>
   </div>
 </main>
