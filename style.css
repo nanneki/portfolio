@@ -415,3 +415,7 @@ section { scroll-margin-top: 120px; }  /* le titre n'est pas caché par l'en-tê
   box-sizing: border-box;
 }
 .slides-help { font-size: 14px; color: #666; }
+
+/* SCHEMA DE LA CHAINE RF */
+.chain { display: block; width: 100%; min-width: 560px; height: auto; }
+

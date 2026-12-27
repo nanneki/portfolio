@@ -22,8 +22,7 @@
   <a href="engineering.html" class="active">Engineering Course</a>
   <ul class="sub-links">
     <li><a href="engineering.html#fm-link">IR FM transmitter/receiver</a></li>
-    <li><a href="engineering.html#rf">RF coursework</a></li>
-    <li><a href="engineering.html#oop-simulator">Circuit simulator (C++)</a></li>
+    <li><a href="engineering.html#rf">RF design with ADS</a></li>
     <li><a href="engineering.html#heart-monitor">Heart monitor (S6)</a></li>
     <li><a href="engineering.html#mppt">PV MPPT optimisation</a></li>
   </ul>
@@ -100,13 +99,12 @@
       and electromagnetic modelling.
     </p>
     <p class="meta">
-    Key skills: analog and RF circuit design · Keysight ADS · PSpice · FPGA / VHDL (Vivado, Nexys A7) · C++ · Python · MATLAB / Simulink
+    Key skills: analog and RF circuit design · Keysight ADS · PSpice / OrCAD · MATLAB / Simulink · Python · FPGA / VHDL (Vivado)
     </p> 
 
 <nav class="subnav">
   <a href="#fm-link">IR FM transmitter/receiver</a>
-  <a href="#rf">RF coursework</a>
-  <a href="#oop-simulator">Circuit simulator (C++)</a>
+  <a href="#rf">RF design with ADS</a>
   <a href="#heart-monitor">Heart monitor (S6)</a>
   <a href="#mppt">PV MPPT optimisation</a>
 </nav>
@@ -173,59 +171,69 @@
 
     
 <section id="rf" class="card" data-photo="smith-chart.jpg" data-alt="Smith chart, the tool used to match impedances in RF design">
-  <h2>Radio frequency coursework</h2>
-  <p class="meta">S5 to S7 – ENSEEIHT – transmission lines, matching, active circuits, Keysight ADS</p>
+  <h2>RF design with Keysight ADS</h2>
+  <p class="meta">S7 (Fall 2026) – ENSEEIHT, microwave labs and design exercises – Keysight ADS, Smith chart, S-parameters</p>
   <p>
-    These courses are the foundation of my <a href="ppp.html">career project</a>. They take me from
-    low-frequency electronics, where a wire is just a connection, to high-frequency circuits,
+    <strong>Context:</strong> these labs are the foundation of my <a href="ppp.html">career project</a>.
+    They take me from low-frequency electronics, where a wire is just a connection, to gigahertz circuits,
     where every line has to be designed.
   </p>
+  <h3>WiFi receiver at 5.5 GHz</h3>
+  <p>
+    Simulation of a complete receiver front end: a low-noise amplifier, a band-pass filter, a mixer that brings
+    the 5.5 GHz signal down to 600 MHz, then a second amplifier. These stages are non-linear, so they are
+    studied with harmonic balance, which shows the spectrum at each point as a spectrum analyser would.
+  </p>
+  <figure>
+    <div class="table-wrap">
+    <svg class="chain" viewBox="0 0 760 130" role="img" aria-label="WiFi receiver chain: 5.5 GHz input, low-noise amplifier 20 dB, band-pass filter, mixer with local oscillator, amplifier 20 dB, filter, 600 MHz output">
+      <g fill="none" stroke="#005f99" stroke-width="2">
+        <path d="M70 50H90M185 50H210M305 50H334M386 50H415M510 50H535M630 50H655M360 104V76"/>
+        <rect x="90" y="22" width="95" height="56" rx="8" fill="#e6f1fb"/><rect x="210" y="22" width="95" height="56" rx="8" fill="#e6f1fb"/>
+        <circle cx="360" cy="50" r="26" fill="#e6f1fb"/><path d="M342 32L378 68M378 32L342 68"/>
+        <rect x="415" y="22" width="95" height="56" rx="8" fill="#e6f1fb"/><rect x="535" y="22" width="95" height="56" rx="8" fill="#e6f1fb"/>
+      </g>
+      <g fill="#222" font-size="14" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">
+        <text x="36" y="47">WiFi</text><text x="36" y="65">5.5 GHz</text>
+        <text x="137" y="47">LNA</text><text x="137" y="65">20 dB</text>
+        <text x="257" y="47">Band-pass</text><text x="257" y="65">filter</text>
+        <text x="360" y="121">Local oscillator</text>
+        <text x="462" y="47">Amplifier</text><text x="462" y="65">20 dB</text>
+        <text x="582" y="55">Filter</text>
+        <text x="692" y="55">600 MHz</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>The receiver chain studied in ADS.</figcaption>
+  </figure>
+  <h3>Microwave band-pass filter</h3>
+  <p>
+    Third-order Chebyshev filter centred on 5.5 GHz with an 18% relative bandwidth. It is designed in steps:
+    lumped LC components, ideal transmission lines, then microstrip lines on a real substrate. Each step
+    brings the simulation closer to a circuit that can be manufactured.
+  </p>
+  <h3>Matching and 1 GHz amplifier</h3>
   <ul>
-    <li><strong>Transmission lines:</strong> propagation, reflection and location of a fault along a line.</li>
-    <li><strong>Impedance matching:</strong> transferring the maximum power between two circuits,
-      with calculation and Keysight ADS simulation.</li>
-    <li><strong>Active RF circuits:</strong> design of an amplifier from its S-parameters at 1 GHz:
-      stability circles, constant-gain circles and matching networks on the Smith chart.</li>
+    <li><strong>Impedance matching:</strong> L-networks and stubs, found on the Smith chart and then checked in ADS.</li>
+    <li><strong>Amplifier with a 25 dB gain target at 1 GHz:</strong> stability circles, constant-gain circles and
+      matching networks, from the S-parameters of the transistor.</li>
   </ul>
+  <h3>The software I use</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Software</th><th>What I use it for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Keysight ADS</strong></td><td>S-parameters, matching, microwave filters, harmonic balance</td></tr>
+      <tr><td><strong>PSpice / OrCAD</strong></td><td>Transistor stages of my <a href="#fm-link">FM link</a>: operating point and frequency response</td></tr>
+      <tr><td><strong>MATLAB / Simulink</strong></td><td>PLL model of the FM link, vehicle dynamics for the <a href="sport.html#racing">N7 Racing Team</a></td></tr>
+    </tbody>
+  </table></div>
   <p>
     <strong>Next step:</strong> the Communicating Systems track (SysCom) in S8, then microwave, antenna
     and radar courses during my <a href="mobility.html#projects">S9 abroad</a>.
   </p>
 </section>
 
-<section id="oop-simulator" class="card"
-         data-photo="oop-rlc-portrait.jpg"
-         data-alt="Simulated responses of an RLC circuit to a square wave and a step, plotted with MATLAB">
-  <h2>Object-oriented circuit simulator</h2>
-  <p class="meta">S7 (Fall 2026) – ENSEEIHT, design project – C++, MATLAB</p>
-  <p>
-    <strong>Context:</strong> simulate in C++ the response of first- and second-order electronic
-    circuits to five types of voltage sources, by numerically solving their differential equations.
-  </p>
-  <p>
-    <strong>What I did:</strong> designed the class diagrams and implemented an abstract
-    <em>Source</em> class with five subclasses (dynamic polymorphism), and an abstract
-    <em>Circuit</em> class owning its source, with four circuits: RC filter, diode circuit and two
-    RLC circuits. Three numerical solvers (Euler, Heun, 4th-order Runge-Kutta) are written once in
-    the parent class and work for every circuit through a two-component state vector.
-    An interactive menu lets the user simulate any circuit/source/solver combination,
-    or run all 20 combinations automatically, with results plotted in MATLAB.
-  </p>
-  <p>
-    <strong>Key challenge:</strong> one RLC circuit depends on the derivative of the input, which is
-    infinite on the edges of square sources and made the simulation diverge. A change of variable
-    removed this derivative from the equations and made the simulation converge for every source.
-  </p>
-  <p>
-    <strong>Result:</strong> the 4 circuits respond correctly to the 5 sources, in line with the
-    expected theoretical behaviour.
-  </p>
-  <figure>
-    <img src="oop-circuit-c-results.jpg"
-         alt="Responses of an RLC circuit to five voltage sources: rectangular, square, step, triangular and sine">
-    <figcaption>Response of the series RLC circuit to the five sources (Euler method, h = 0.1 ns).</figcaption>
-  </figure>
-</section>
+
     
 <section id="heart-monitor" class="card"
          data-photo="pulse-oximeter.jpg"
